@@ -1,0 +1,1 @@
+no dependencies: pure Python 3.8+ standard library
