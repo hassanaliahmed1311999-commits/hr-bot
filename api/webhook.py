@@ -11,6 +11,10 @@ if ROOT not in sys.path:
 
 import sahbi_bot as sb  # noqa: E402
 
+_start_override = os.environ.get("START_TEXT", "").strip()
+if _start_override:
+    sb.START_TEXT = _start_override
+
 _bot = None
 
 
