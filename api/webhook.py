@@ -20,9 +20,11 @@ RELAY = os.environ.get("RELAY_MODE", "").strip().lower() in ("1", "true", "yes",
 OWNER = os.environ.get("OWNER_CHAT_ID", "").strip()
 ID_RE = re.compile(r"id:(-?\d+)")
 
-_start_override = os.environ.get("START_TEXT", "").strip()
-if _start_override:
-    sb.START_TEXT = _start_override
+# the relay bot keeps the original wording; overrides apply to the assistant bot only
+if not RELAY:
+    _start_override = os.environ.get("START_TEXT", "").strip()
+    if _start_override:
+        sb.START_TEXT = _start_override
 
 _bot = None
 _transport = None
