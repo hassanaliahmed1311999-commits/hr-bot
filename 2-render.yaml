@@ -1,0 +1,19 @@
+# نشر بوت H,R على Render (خطة مجانية، من غير كارت)
+# الاستخدام: Render > New > Blueprint > اختار الريبو اللي فيه الملف ده
+services:
+  - type: web
+    name: hr-bot
+    runtime: python
+    plan: free
+    buildCommand: "echo لا يحتاج بناء"
+    startCommand: "python3 sahbi_bot.py"
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_MODE
+        value: webhook
+      - key: BOT_NAME
+        value: H,R
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false          # Render هيطلبه وقت النشر، متحطش التوكن هنا
+      - key: WEBHOOK_SECRET
+        generateValue: true
